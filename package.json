@@ -1,64 +1,59 @@
 {
-  "name": "eslint-rewrite",
-  "version": "1.0.0",
-  "private": true,
+  "name": "@eslint/compat",
+  "version": "2.1.0",
+  "description": "Compatibility utilities for ESLint",
   "type": "module",
-  "scripts": {
-    "build": "node scripts/build.js",
-    "build:new-pkg": "node tools/new-pkg.js",
-    "prepare": "npm run build",
-    "lint": "eslint",
-    "lint:fix": "eslint --fix",
-    "lint:types": "npm run lint:types --workspaces --if-present",
-    "lint:unused": "knip",
-    "fmt": "prettier --write .",
-    "fmt:check": "prettier --check .",
-    "test": "npm test --workspaces --if-present",
-    "test:jsr": "npm run test:jsr --workspaces --if-present",
-    "test:types": "tsc && npm run test:types --workspaces --if-present",
-    "test:types:5.3": "npx -p typescript@5.3 -y -- tsc -p tsconfig.dist-legacy.json",
-    "test:types:5.x": "npx -p typescript@5.x -y -- tsc -p tsconfig.dist.json",
-    "test:types:7.x": "npx -p @typescript/native-preview@latest -y -- tsgo -p tsconfig.dist.json",
-    "test:types:all": "npm run test:types && npm run test:types:5.3 && npm run test:types:5.x && npm run test:types:7.x",
-    "test:unit": "npm run test:unit --workspaces --if-present"
+  "main": "dist/esm/index.js",
+  "types": "dist/esm/index.d.ts",
+  "exports": {
+    "require": {
+      "types": "./dist/cjs/index.d.cts",
+      "default": "./dist/cjs/index.cjs"
+    },
+    "import": {
+      "types": "./dist/esm/index.d.ts",
+      "default": "./dist/esm/index.js"
+    }
   },
-  "workspaces": [
-    "packages/*"
+  "files": [
+    "dist"
   ],
-  "gitHooks": {
-    "pre-commit": "lint-staged"
+  "publishConfig": {
+    "access": "public"
   },
-  "lint-staged": {
-    "*.{js,ts}": [
-      "eslint --fix",
-      "prettier --write"
-    ],
-    "!(*.{js,ts})": "prettier --write --ignore-unknown"
+  "directories": {
+    "test": "tests"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eslint/rewrite.git",
+    "directory": "packages/compat"
+  },
+  "keywords": [
+    "eslint",
+    "compatibility",
+    "eslintplugin",
+    "eslint-plugin"
+  ],
+  "author": "Nicholas C. Zakas",
+  "license": "Apache-2.0",
+  "bugs": {
+    "url": "https://github.com/eslint/rewrite/issues"
+  },
+  "homepage": "https://github.com/eslint/rewrite/tree/main/packages/compat#readme",
+  "dependencies": {
+    "@eslint/core": "^1.2.1"
+  },
+  "peerDependencies": {
+    "eslint": "^8.40 || 9 || 10"
+  },
+  "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    }
   },
   "engines": {
-    "node": "^22.13.0 || >=24"
+    "node": "^20.19.0 || ^22.13.0 || >=24"
   },
-  "devDependencies": {
-    "@arethetypeswrong/cli": "^0.18.3",
-    "@eslint/config-helpers": "file:packages/config-helpers",
-    "@types/mocha": "^10.0.7",
-    "@types/node": "^24.9.1",
-    "c8": "^11.0.0",
-    "eslint": "^10.0.3",
-    "eslint-config-eslint": "^14.0.0",
-    "globals": "^17.7.0",
-    "knip": "^6.0.0",
-    "lint-staged": "^16.0.0",
-    "mocha": "^11.5.0",
-    "prettier": "3.9.6",
-    "rollup": "^4.52.3",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.58.2",
-    "yorkie": "^2.0.0"
-  },
-  "overrides": {
-    "eslint": {
-      "@eslint/core": "file:packages/core"
-    }
-  }
+  "packageManager": "npm@12.0.2"
 }
